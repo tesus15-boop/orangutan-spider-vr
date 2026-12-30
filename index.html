@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#11150f">
+  <title>Random Orangutans — VR Only</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main id="stage">
+    <section id="gate" class="card">
+      <div class="eyebrow">WEBXR · VR ONLY</div>
+      <h1>Random Orangutans</h1>
+      <p>Drop through the mall into a cave that should have stayed buried.</p>
+      <button id="enter-vr">Enter VR</button>
+      <p id="device-status" class="hint">Checking for a VR headset…</p>
+    </section>
+    <div id="overlay" aria-live="polite" hidden>
+      <div id="hud" class="hud">
+        <strong>RANDOM ORANGUTANS</strong>
+        <span id="hud-status">Find the cabin computer</span>
+        <span id="hud-wallet">Bananas 0 · Supplies 0</span>
+      </div>
+      <section id="computer" class="computer" hidden>
+        <strong>CABIN COMPUTER</strong>
+        <div class="row"><button id="sell">Sell supplies</button><span id="sale-status"></span></div>
+        <div class="row"><span>Fur</span>
+          <button data-color="#c24613">Copper</button>
+          <button data-color="#f28c14">Gold</button>
+          <button data-color="#deab63">Cream</button>
+          <button data-color="#5c210f">Brown</button>
+        </div>
+        <div class="row"><span>Cosmetics</span>
+          <button data-cosmetic="leaf" data-cost="10">Leaf crown · 10</button>
+          <button data-cosmetic="glasses" data-cost="15">Glasses · 15</button>
+        </div>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="./game.js"></script>
+</body>
+</html>

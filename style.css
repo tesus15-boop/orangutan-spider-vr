@@ -1,0 +1,128 @@
+:root {
+  color-scheme: dark;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #10140f;
+  color: #f2f1e7;
+}
+
+* { box-sizing: border-box; }
+
+html, body, #stage {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+body { background: #10140f; }
+
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  outline: none;
+}
+
+.card {
+  position: fixed;
+  z-index: 3;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  width: min(92vw, 520px);
+  padding: 34px;
+  border: 1px solid #53634b;
+  border-radius: 22px;
+  background: rgba(17, 24, 16, 0.96);
+  box-shadow: 0 18px 70px #000b;
+  text-align: center;
+}
+
+.eyebrow {
+  color: #b7d77f;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+}
+
+h1 {
+  margin: 12px 0;
+  color: #f4a052;
+  font-size: clamp(2.2rem, 8vw, 4rem);
+  line-height: 1;
+}
+
+p { line-height: 1.5; }
+
+button {
+  border: 1px solid #9bbd66;
+  border-radius: 10px;
+  padding: 10px 15px;
+  background: #344a26;
+  color: #f7f5eb;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+button:hover { background: #486637; }
+button:disabled { opacity: 0.45; cursor: wait; }
+.hint { color: #b4b8aa; font-size: 0.92rem; }
+
+#overlay {
+  position: fixed;
+  z-index: 2;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hud, .computer {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 1px solid #81916d;
+  border-radius: 12px;
+  background: rgba(13, 18, 12, 0.87);
+  box-shadow: 0 8px 26px #0008;
+  text-align: center;
+}
+
+.hud {
+  top: max(12px, env(safe-area-inset-top));
+  display: flex;
+  gap: 8px;
+  flex-direction: column;
+  padding: 10px 16px;
+  min-width: 290px;
+}
+
+.hud strong { color: #f4a052; letter-spacing: 0.08em; }
+.hud span { color: #e0e6d5; font-size: 0.9rem; }
+
+.computer {
+  pointer-events: auto;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  width: min(94vw, 690px);
+  padding: 12px;
+}
+
+.computer strong { color: #b7d77f; }
+.row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 9px;
+}
+
+.row span { color: #d3ddc5; font-size: 0.85rem; }
+.row button { padding: 7px 10px; font-size: 0.84rem; }
+#sale-status { min-width: 120px; color: #f2c985; font-size: 0.85rem; }
+
+@media (max-width: 560px) {
+  .card { padding: 24px; }
+  .computer { bottom: 8px; }
+  .row { gap: 5px; }
+  .row button { padding: 6px 8px; font-size: 0.75rem; }
+}
